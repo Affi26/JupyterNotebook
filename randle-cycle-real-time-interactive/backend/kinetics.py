@@ -15,18 +15,18 @@ PARAMS = {
 
     "GLUT4": {
         "Vmax": 1.0,
-        "Km": 1.0,
+        "Km": 5.0,
         "alpha_Cit": 1.0
     },
 
     "HK": {
-        "Vmax": 1.0,
-        "Km": 1.0
+        "Vmax": 0.5,
+        "Km": 0.1
     },
 
     "PGI": {
-        "Vmax": 1.0,
-        "Km": 1.0
+        "Vmax": 0.2,
+        "Km": 0.2
     },
 
     "GS": {
@@ -35,19 +35,19 @@ PARAMS = {
     },
 
     "PFK": {
-        "Vmax": 1.0,
-        "Km": 1.0,
+        "Vmax": 0.1,
+        "Km": 6.0,
         "alpha_Cit": 1.0
     },
 
     "LG": {
-        "Vmax": 1.0,
-        "Km": 1.0
+        "Vmax": 0.5,
+        "Km": 0.5
     },
 
     "PDH": {
         "Vmax": 1.0,
-        "Km": 1.0,
+        "Km": 0.05,
         "alpha_AcCoA": 1.0
     },
 
@@ -57,8 +57,8 @@ PARAMS = {
     },
 
     "CD36": {
-        "Vmax": 1.0,
-        "Km": 1.0
+        "Vmax": 0.01,
+        "Km": 0.0001
     },
 
     "TAG": {
@@ -68,14 +68,14 @@ PARAMS = {
     },
 
     "CPT1": {
-        "Vmax": 1.0,
-        "Km": 1.0,
+        "Vmax": 0.05,
+        "Km": 0.007,
         "alpha_Mal": 1.0
     },
 
     "BetaOx": {
-        "Vmax": 1.0,
-        "Km": 1.0
+        "Vmax": 0.01,
+        "Km": 0.05
     },
 
     "Citrate": {
@@ -84,14 +84,14 @@ PARAMS = {
     },
 
     "ACL_ACC": {
-        "Vmax": 1.0,
-        "Km": 1.0,
+        "Vmax": 0.4,
+        "Km": 0.4,
         "K_ins": 1.0
     },
 
     "FAS": {
-        "Vmax": 1.0,
-        "Km": 1.0,
+        "Vmax": 0.1,
+        "Km": 0.006,
         "K_Glc": 1.0
     },
 
@@ -376,6 +376,7 @@ def compute_fluxes(x, inputs):
     ) = x
 
     GLUT4       = v_GLUT4(Glc_ext, Cit)
+    HK          = v_HK(Glc)
     PGI         = v_PGI(Glc6P)
     Glycolysis  = v_LG(Fru16P2)
     PDH         = v_PDH(Pyruvate, AcCoA)
@@ -389,6 +390,7 @@ def compute_fluxes(x, inputs):
 
     return {
         "GLUT4": float(max(0.0, GLUT4)),
+        "HK": float(max(0.0, HK)),
         "PGI": float(max(0.0, PGI)),
         "Glycolysis": float(max(0.0, Glycolysis)),
         "PDH": float(max(0.0, PDH)),

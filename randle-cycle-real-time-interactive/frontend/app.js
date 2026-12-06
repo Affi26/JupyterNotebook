@@ -122,6 +122,7 @@ let inhibitionEdges = [];
 
 const enzymeNodes = new Set([
     "GLUT4",
+    "HK",
     "PGI",
     "PFK",
     "PDH",
@@ -275,7 +276,8 @@ const fluxMap = {
     "Glc_ext→GLUT4": "GLUT4",
     "GLUT4→Glc": "GLUT4",
 
-    "Glc→Glc6P": "Glycolysis",
+    "Glc→HK": "HK",
+    "HK→Glc6P": "HK",
 
     "Glc6P→PGI": "PGI",
     "PGI→Fru6P": "PGI",
